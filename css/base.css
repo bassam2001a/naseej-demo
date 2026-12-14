@@ -1,0 +1,44 @@
+/* أساسيات: المتغيرات، الريست، الكونتينر */
+/* نسيج — واجهة متجر (نسخة تجريبية) */
+
+:root {
+  --sand: #F4E7DD;
+  --cream: #FBF4EC;
+  --paper: #FFFFFF;
+  --ink: #4A3730;
+  --deep: #3B2A24;
+  --clay: #A65B3E;
+  --clay-dark: #8E4B37;
+  --gold: #B98A4B;
+  --muted: #8A7365;
+  --line: rgba(74, 55, 48, 0.13);
+  --sale: #A8331E;
+  --sale-bg: #F7DFD8;
+  --shadow: 0 18px 40px rgba(59, 42, 36, 0.13);
+  --radius: 14px;
+  --maxw: 1240px;
+  --font: "Readex Pro", "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--sand);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 700; color: var(--deep); }
+p { margin: 0; }
+
+.container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
