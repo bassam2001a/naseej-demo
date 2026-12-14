@@ -10,27 +10,69 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=3">
+<link rel="stylesheet" href="admin.css?v=4">
 </head>
 <body>
+
+<!-- ============ إعداد أول مرة ============ -->
+<section id="setup" class="login" hidden>
+  <div class="login-card">
+    <div class="brand">نسيج<span>NASEEJ</span></div>
+    <h1>إعداد أول مرة</h1>
+    <p class="muted">حدّد إيميلك وباسوردك — وبعد كده تدخل بيهم من أي جهاز.</p>
+
+    <label class="field">
+      <span>الإيميل</span>
+      <input id="s_email" type="email" dir="ltr" autocomplete="username" placeholder="you@example.com">
+    </label>
+    <label class="field">
+      <span>الباسورد (٨ حروف على الأقل)</span>
+      <input id="s_pass" type="password" dir="ltr" autocomplete="new-password">
+    </label>
+    <label class="field">
+      <span>الباسورد تاني</span>
+      <input id="s_pass2" type="password" dir="ltr" autocomplete="new-password">
+    </label>
+    <label class="field">
+      <span>توكن GitHub (مرة واحدة بس وقت الإعداد)</span>
+      <input id="s_token" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_...">
+    </label>
+
+    <button id="setupBtn" class="btn btn-primary btn-block">إتمام الإعداد</button>
+    <p id="setupMsg" class="msg"></p>
+    <p class="hint">التوكن بيتشفر بباسوردك ويتخزن مشفّر في الريبو، ومحدش يقدر يستخدمه من غير الباسورد.</p>
+  </div>
+</section>
 
 <!-- ============ الدخول ============ -->
 <section id="login" class="login">
   <div class="login-card">
     <div class="brand">نسيج<span>NASEEJ</span></div>
     <h1>لوحة الإدارة</h1>
-    <p class="muted">الصق توكن الوصول مرة واحدة على الجهاز ده، وبعدها تدخل على طول.</p>
+    <p class="muted">ادخل بالإيميل والباسورد.</p>
 
     <label class="field">
-      <span>التوكن</span>
-      <input id="tokenInput" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_...">
+      <span>الإيميل</span>
+      <input id="loginEmail" type="email" dir="ltr" autocomplete="username">
     </label>
-
-    <label class="check"><input id="remember" type="checkbox" checked> احفظه على الجهاز ده</label>
+    <label class="field">
+      <span>الباسورد</span>
+      <input id="loginPass" type="password" dir="ltr" autocomplete="current-password">
+    </label>
 
     <button id="loginBtn" class="btn btn-primary btn-block">دخول</button>
     <p id="loginMsg" class="msg"></p>
-    <p class="hint">التوكن بيتخزن في متصفحك بس، ومش بيتبعت لأي حاجة غير GitHub.</p>
+
+    <button id="fallbackBtn" class="link-btn">دخول احتياطي بالتوكن</button>
+    <div id="fallbackWrap" hidden>
+      <label class="field">
+        <span>توكن GitHub</span>
+        <input id="fallbackToken" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_...">
+      </label>
+      <button id="fallbackGo" class="btn btn-ghost btn-block">دخول بالتوكن</button>
+    </div>
+
+    <p class="hint">الدخول بيفضل محفوظ على الجهاز ده.</p>
   </div>
 </section>
 
@@ -40,11 +82,25 @@
     <div class="wrap topbar-inner">
       <div class="brand small">نسيج<span>لوحة الإدارة</span></div>
       <div class="top-actions">
+        <button id="passBtn" class="btn btn-ghost">تغيير الباسورد</button>
         <a class="btn btn-ghost" href="../" target="_blank" rel="noopener noreferrer">الموقع ↗</a>
         <button id="logoutBtn" class="btn btn-ghost">خروج</button>
       </div>
     </div>
   </header>
+
+  <div id="passForm" class="wrap panel" hidden style="margin-top:16px">
+    <h2>تغيير الباسورد</h2>
+    <div class="grid2">
+      <label class="field"><span>الباسورد الجديد</span><input id="np1" type="password" dir="ltr" autocomplete="new-password"></label>
+      <label class="field"><span>تأكيد الباسورد</span><input id="np2" type="password" dir="ltr" autocomplete="new-password"></label>
+    </div>
+    <div class="form-actions">
+      <button id="passSave" class="btn btn-primary">حفظ الباسورد</button>
+      <button id="passCancel" class="btn btn-ghost">إلغاء</button>
+    </div>
+    <p id="passMsg" class="msg"></p>
+  </div>
 
   <nav class="tabs wrap">
     <button class="tab on" data-tab="products">المنتجات</button>
@@ -161,6 +217,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </section>
 
-<script type="module" src="admin.js?v=3"></script>
+<script type="module" src="admin.js?v=4"></script>
 </body>
 </html>

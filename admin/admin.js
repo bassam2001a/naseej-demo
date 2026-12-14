@@ -10,8 +10,9 @@ import {
   readSessionToken,
   clearToken,
   repoInfo,
-} from "./github.js?v=3";
-import { fileToWebp, blobToBase64, blobToDataUrl } from "./image.js?v=3";
+} from "./github.js?v=4";
+import { fileToWebp, blobToBase64, blobToDataUrl } from "./image.js?v=4";
+import { makeAuth, decryptToken, readAuth, AUTH_PATH } from "./auth.js?v=4";
 
 const CATALOG_PATH = "data/catalog.json";
 const PROMOS_PATH = "data/promotions.json";
@@ -58,64 +59,110 @@ function todayISO() {
   return new Date().toISOString().slice(0, 10);
 }
 
-/* ---------------- الدخول ---------------- */
-// التوكن ممكن ييجي في اللينك: /admin/#k=github_pat_...
-function tokenFromHash() {
-  const hash = location.hash || "";
-  if (hash.length < 2) return "";
-  try {
-    return (new URLSearchParams(hash.slice(1)).get("k") || "").trim();
-  } catch (e) {
-    return "";
-  }
-}
+/* ---------------- الدخول: إيميل + باسورد ---------------- */
+let currentAuth = null;
 
-// نشيل الـfragment من الشريط على طول عشان التوكن ما يفضلش ظاهر ولا في الهيستوري
-function stripHash() {
-  if (!location.hash) return;
-  history.replaceState(null, "", location.pathname + location.search);
+function showOnly(id) {
+  ["setup", "login", "app"].forEach((key) => {
+    $(key).hidden = key !== id;
+  });
 }
 
 async function boot() {
-  const fromLink = tokenFromHash();
-  if (fromLink) {
-    setToken(fromLink, true);
-    stripHash();
-  }
-  const token = readSessionToken();
-  if (!token) return;
-  $("loginBtn").disabled = true;
   try {
+    currentAuth = await readAuth();
+  } catch (e) {
+    currentAuth = null;
+  }
+  if (currentAuth && readSessionToken()) {
+    try {
+      await enterApp();
+      return;
+    } catch (e) {
+      clearToken();
+    }
+  }
+  if (!currentAuth) {
+    showOnly("setup");
+    return;
+  }
+  $("loginEmail").value = currentAuth.email || "";
+  showOnly("login");
+  $("loginPass").focus();
+}
+
+// إعداد أول مرة: الإيميل والباسورد اللي بسام بيختارهم بنفسه + التوكن مرة واحدة
+$("setupBtn").addEventListener("click", async () => {
+  const email = $("s_email").value.trim();
+  const pass = $("s_pass").value;
+  const pass2 = $("s_pass2").value;
+  const token = $("s_token").value.trim();
+  if (!email || !email.includes("@")) return setMsg("setupMsg", "اكتب إيميل صحيح", "err");
+  if (pass.length < 8) return setMsg("setupMsg", "الباسورد ٨ حروف على الأقل", "err");
+  if (pass !== pass2) return setMsg("setupMsg", "الباسورد مش متطابق", "err");
+  if (!token) return setMsg("setupMsg", "الصق توكن GitHub (مرة واحدة بس وقت الإعداد)", "err");
+  $("setupBtn").disabled = true;
+  setMsg("setupMsg", "بيتحقق…");
+  try {
+    setToken(token, true);
+    await verifyAccess();
+    const auth = await makeAuth(email, pass, token);
+    await writeFile(AUTH_PATH, JSON.stringify(auth, null, 2) + "\n", "إعداد دخول اللوحة");
+    currentAuth = auth;
+    $("s_token").value = "";
+    $("s_pass").value = "";
+    $("s_pass2").value = "";
+    setMsg("setupMsg", "");
     await enterApp();
   } catch (e) {
     clearToken();
-    $("loginMsg").textContent = fromLink
-      ? "التوكن اللي في اللينك مش شغال — الصق توكن جديد."
-      : "التوكن مش شغال — الصقه من تاني.";
-    $("loginMsg").className = "msg err";
+    setMsg("setupMsg", "التوكن مش شغال أو مفيهوش صلاحية كتابة على الريبو", "err");
+  } finally {
+    $("setupBtn").disabled = false;
+  }
+});
+
+$("loginBtn").addEventListener("click", async () => {
+  const email = $("loginEmail").value.trim();
+  const pass = $("loginPass").value;
+  if (!email || !pass) return setMsg("loginMsg", "اكتب الإيميل والباسورد", "err");
+  $("loginBtn").disabled = true;
+  setMsg("loginMsg", "بيدخل…");
+  try {
+    if (!currentAuth) currentAuth = await readAuth();
+    if (!currentAuth) throw new Error("no-auth");
+    if (String(currentAuth.email || "").toLowerCase() !== email.toLowerCase())
+      throw new Error("bad-email");
+    const token = await decryptToken(currentAuth, pass);
+    setToken(token, true);
+    await verifyAccess();
+    $("loginPass").value = "";
+    setMsg("loginMsg", "");
+    await enterApp();
+  } catch (e) {
+    clearToken();
+    setMsg("loginMsg", "الإيميل أو الباسورد غلط", "err");
   } finally {
     $("loginBtn").disabled = false;
   }
-}
+});
 
-$("loginBtn").addEventListener("click", async () => {
-  const token = $("tokenInput").value.trim();
-  if (!token) {
-    setMsg("loginMsg", "الصق التوكن الأول", "err");
-    return;
-  }
-  $("loginBtn").disabled = true;
-  setMsg("loginMsg", "بيتحقق…");
+// دخول احتياطي بالتوكن (لو الباسورد اتنسي)
+$("fallbackBtn").addEventListener("click", () => {
+  $("fallbackWrap").hidden = !$("fallbackWrap").hidden;
+});
+
+$("fallbackGo").addEventListener("click", async () => {
+  const token = $("fallbackToken").value.trim();
+  if (!token) return setMsg("loginMsg", "الصق التوكن", "err");
+  setToken(token, true);
   try {
-    setToken(token, $("remember").checked);
     await enterApp();
-    $("tokenInput").value = "";
+    $("fallbackToken").value = "";
     setMsg("loginMsg", "");
   } catch (e) {
     clearToken();
-    setMsg("loginMsg", "التوكن مش شغال أو مفيهوش صلاحية كتابة على الريبو", "err");
-  } finally {
-    $("loginBtn").disabled = false;
+    setMsg("loginMsg", "التوكن مش شغال", "err");
   }
 });
 
@@ -124,11 +171,45 @@ $("logoutBtn").addEventListener("click", () => {
   location.reload();
 });
 
+/* ---------------- تغيير الباسورد ---------------- */
+$("passBtn").addEventListener("click", () => {
+  $("passForm").hidden = !$("passForm").hidden;
+  setMsg("passMsg", "");
+});
+
+$("passCancel").addEventListener("click", () => {
+  $("passForm").hidden = true;
+});
+
+$("passSave").addEventListener("click", async () => {
+  const p1 = $("np1").value;
+  const p2 = $("np2").value;
+  if (p1.length < 8) return setMsg("passMsg", "الباسورد ٨ حروف على الأقل", "err");
+  if (p1 !== p2) return setMsg("passMsg", "الباسورد مش متطابق", "err");
+  $("passSave").disabled = true;
+  setMsg("passMsg", "بيحفظ…");
+  try {
+    const token = readSessionToken();
+    const email = currentAuth ? currentAuth.email : "";
+    const auth = await makeAuth(email, p1, token);
+    await writeFile(AUTH_PATH, JSON.stringify(auth, null, 2) + "\n", "تغيير باسورد اللوحة");
+    currentAuth = auth;
+    $("np1").value = "";
+    $("np2").value = "";
+    setMsg("passMsg", "اتغير ✓", "ok");
+    toast("الباسورد اتغير ✓");
+    setTimeout(() => ($("passForm").hidden = true), 1400);
+  } catch (e) {
+    setMsg("passMsg", "مشكلة في الحفظ: " + e.message, "err");
+  } finally {
+    $("passSave").disabled = false;
+  }
+});
+
 async function enterApp() {
   await verifyAccess();
   await loadData();
-  $("login").hidden = true;
-  $("app").hidden = false;
+  showOnly("app");
   renderProducts();
   renderPromos();
 }
