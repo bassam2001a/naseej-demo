@@ -10,8 +10,8 @@ import {
   readSessionToken,
   clearToken,
   repoInfo,
-} from "./github.js?v=2";
-import { fileToWebp, blobToBase64, blobToDataUrl } from "./image.js?v=2";
+} from "./github.js?v=3";
+import { fileToWebp, blobToBase64, blobToDataUrl } from "./image.js?v=3";
 
 const CATALOG_PATH = "data/catalog.json";
 const PROMOS_PATH = "data/promotions.json";
@@ -59,7 +59,29 @@ function todayISO() {
 }
 
 /* ---------------- الدخول ---------------- */
+// التوكن ممكن ييجي في اللينك: /admin/#k=github_pat_...
+function tokenFromHash() {
+  const hash = location.hash || "";
+  if (hash.length < 2) return "";
+  try {
+    return (new URLSearchParams(hash.slice(1)).get("k") || "").trim();
+  } catch (e) {
+    return "";
+  }
+}
+
+// نشيل الـfragment من الشريط على طول عشان التوكن ما يفضلش ظاهر ولا في الهيستوري
+function stripHash() {
+  if (!location.hash) return;
+  history.replaceState(null, "", location.pathname + location.search);
+}
+
 async function boot() {
+  const fromLink = tokenFromHash();
+  if (fromLink) {
+    setToken(fromLink, true);
+    stripHash();
+  }
   const token = readSessionToken();
   if (!token) return;
   $("loginBtn").disabled = true;
@@ -67,7 +89,9 @@ async function boot() {
     await enterApp();
   } catch (e) {
     clearToken();
-    $("loginMsg").textContent = "التوكن مش شغال — الصقه من تاني.";
+    $("loginMsg").textContent = fromLink
+      ? "التوكن اللي في اللينك مش شغال — الصق توكن جديد."
+      : "التوكن مش شغال — الصقه من تاني.";
     $("loginMsg").className = "msg err";
   } finally {
     $("loginBtn").disabled = false;
