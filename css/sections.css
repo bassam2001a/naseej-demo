@@ -47,3 +47,6 @@
 .sw { font-size: 11.5px; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; }
 .sw-more { background: #F4ECE4; color: var(--muted); }
 
+
+/* شارة المنتج الخالص */
+.badge-out { background: var(--deep); color: #FBEFE6; }

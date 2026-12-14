@@ -1,5 +1,5 @@
 // السلايدر الرئيسي (الهيرو): ٣ سلايدات بكولاج صور ودايرة خصم
-import { SLIDES } from "../data/catalog.js";
+import { DATA } from "../data/store-data.js";
 
 const arrowPrev =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg>';
@@ -38,8 +38,8 @@ function slideMarkup(slide, index) {
 }
 
 export function heroMarkup() {
-  const slides = SLIDES.map(slideMarkup).join("");
-  const dots = SLIDES.map(
+  const slides = DATA.slides.map(slideMarkup).join("");
+  const dots = DATA.slides.map(
     (_, i) =>
       `<button class="dot${i === 0 ? " is-active" : ""}" data-goto="${i}" aria-label="الشريحة ${i + 1}"></button>`
   ).join("");

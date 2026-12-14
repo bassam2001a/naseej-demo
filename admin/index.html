@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة إدارة المتجر</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- ============ الدخول ============ -->
+<section id="login" class="login">
+  <div class="login-card">
+    <div class="brand">نسيج<span>NASEEJ</span></div>
+    <h1>لوحة الإدارة</h1>
+    <p class="muted">الصق توكن الوصول مرة واحدة على الجهاز ده، وبعدها تدخل على طول.</p>
+
+    <label class="field">
+      <span>التوكن</span>
+      <input id="tokenInput" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_...">
+    </label>
+
+    <label class="check"><input id="remember" type="checkbox" checked> احفظه على الجهاز ده</label>
+
+    <button id="loginBtn" class="btn btn-primary btn-block">دخول</button>
+    <p id="loginMsg" class="msg"></p>
+    <p class="hint">التوكن بيتخزن في متصفحك بس، ومش بيتبعت لأي حاجة غير GitHub.</p>
+  </div>
+</section>
+
+<!-- ============ اللوحة ============ -->
+<section id="app" hidden>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand small">نسيج<span>لوحة الإدارة</span></div>
+      <div class="top-actions">
+        <a class="btn btn-ghost" href="../" target="_blank" rel="noopener">الموقع ↗</a>
+        <button id="logoutBtn" class="btn btn-ghost">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs wrap">
+    <button class="tab on" data-tab="products">المنتجات</button>
+    <button class="tab" data-tab="promos">العروض</button>
+  </nav>
+
+  <main class="wrap">
+    <!-- المنتجات -->
+    <div id="productsView">
+      <div class="bar">
+        <button id="addProductBtn" class="btn btn-primary">+ منتج جديد</button>
+        <span id="productsCount" class="muted"></span>
+      </div>
+
+      <div id="productList" class="list"></div>
+
+      <form id="productForm" class="panel" hidden>
+        <h2 id="productFormTitle">منتج جديد</h2>
+        <input type="hidden" id="p_id">
+
+        <div class="grid2">
+          <label class="field"><span>اسم المنتج</span><input id="p_name" required></label>
+          <label class="field"><span>القسم</span><select id="p_cat"></select></label>
+          <label class="field"><span>السعر (ج.م)</span><input id="p_price" type="number" min="0" step="1" required></label>
+          <label class="field"><span>السعر قبل الخصم (اختياري)</span><input id="p_old" type="number" min="0" step="1"></label>
+          <label class="field"><span>المقاسات (بفاصلة)</span><input id="p_sizes" placeholder="S, M, L, XL"></label>
+          <label class="field"><span>الألوان (بفاصلة)</span><input id="p_colors" placeholder="بيج, أسود"></label>
+        </div>
+
+        <label class="field"><span>الوصف</span><textarea id="p_desc" rows="3"></textarea></label>
+        <label class="check"><input id="p_available" type="checkbox" checked> متوفر للبيع</label>
+
+        <div class="image-row">
+          <div class="thumb"><img id="p_preview" alt=""></div>
+          <div>
+            <label class="field"><span>صورة المنتج</span><input id="p_image" type="file" accept="image/*"></label>
+            <p class="hint">بتتحول webp تلقائي وتترفع مع الحفظ. سيبها فاضية لو مش عايز تغيّر الصورة.</p>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">حفظ المنتج</button>
+          <button type="button" id="productCancel" class="btn btn-ghost">إلغاء</button>
+          <button type="button" id="productDelete" class="btn btn-danger" hidden>حذف</button>
+        </div>
+        <p id="productMsg" class="msg"></p>
+      </form>
+    </div>
+
+    <!-- العروض -->
+    <div id="promosView" hidden>
+      <div class="bar">
+        <button id="addPromoBtn" class="btn btn-primary">+ عرض جديد</button>
+        <span id="promosCount" class="muted"></span>
+      </div>
+
+      <div id="promoList" class="list"></div>
+
+      <form id="promoForm" class="panel" hidden>
+        <h2 id="promoFormTitle">عرض جديد</h2>
+        <input type="hidden" id="r_id">
+
+        <div class="grid2">
+          <label class="field"><span>اسم العرض (لك بس)</span><input id="r_name" placeholder="عرض الشتاء"></label>
+          <label class="field"><span>نص الشارة (اختياري)</span><input id="r_label" placeholder="عرض"></label>
+          <label class="field">
+            <span>بيتطبق على</span>
+            <select id="r_scope">
+              <option value="all">كل المنتجات</option>
+              <option value="category">قسم معيّن</option>
+              <option value="product">منتج معيّن</option>
+            </select>
+          </label>
+          <label class="field" id="r_targetWrap" hidden><span>اختار</span><select id="r_target"></select></label>
+          <label class="field">
+            <span>نوع الخصم</span>
+            <select id="r_kind">
+              <option value="percent">نسبة %</option>
+              <option value="amount">مبلغ ثابت (ج.م)</option>
+            </select>
+          </label>
+          <label class="field"><span>قيمة الخصم</span><input id="r_value" type="number" min="0" step="1" required></label>
+          <label class="field"><span>من تاريخ</span><input id="r_start" type="date"></label>
+          <label class="field"><span>لحد تاريخ</span><input id="r_end" type="date"></label>
+        </div>
+
+        <label class="check"><input id="r_active" type="checkbox" checked> العرض مفعّل</label>
+
+        <h3>بانر الصفحة الرئيسية</h3>
+        <div class="grid2">
+          <label class="field"><span>نص البانر</span><input id="r_bannerText" placeholder="خصم 20% على قسم حريمي — لحد 20 ديسمبر"></label>
+          <label class="field"><span>نص الزر (اختياري)</span><input id="r_bannerCta" placeholder="اتفرج"></label>
+          <label class="field"><span>الزر يودّي فين</span><input id="r_bannerHref" placeholder="#women" dir="ltr"></label>
+          <label class="field">
+            <span>لون البانر</span>
+            <select id="r_bannerTheme">
+              <option value="">الافتراضي</option>
+              <option value="gold">ذهبي</option>
+              <option value="deep">غامق</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">حفظ العرض</button>
+          <button type="button" id="promoCancel" class="btn btn-ghost">إلغاء</button>
+          <button type="button" id="promoDelete" class="btn btn-danger" hidden>حذف</button>
+        </div>
+        <p id="promoMsg" class="msg"></p>
+      </form>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</section>
+
+<script type="module" src="admin.js"></script>
+</body>
+</html>

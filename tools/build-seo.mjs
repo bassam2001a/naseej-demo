@@ -3,16 +3,23 @@
 //   - وسوم الـ head في index.html (title / description / OG / Twitter / canonical / أيقونات)
 //   - JSON-LD (المتجر + المنتجات)
 //   - sitemap.xml / robots.txt / 404.html / manifest.webmanifest
-// شغّله بعد أي تعديل في js/data/settings.js أو js/data/catalog.js:
+// شغّله بعد أي تعديل في js/data/settings.js أو data/catalog.json:
 //   node tools/build-seo.mjs
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SETTINGS } from "../js/data/settings.js";
-import { PRODUCTS, CATEGORIES, SLIDES } from "../js/data/catalog.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(root, rel), "utf8"));
+
+// بيانات المتجر (بيتكتبوا من لوحة الإدارة)
+const {
+  categories: CATEGORIES,
+  products: PRODUCTS,
+  slides: SLIDES,
+} = readJson("data/catalog.json");
 const base = SETTINGS.siteUrl.endsWith("/") ? SETTINGS.siteUrl : SETTINGS.siteUrl + "/";
 const abs = (p) => new URL(p, base).href;
 const S = SETTINGS.store;
@@ -27,7 +34,7 @@ const heroImage = `assets/${SLIDES[0].big}.webp`;
 const catName = (id) => (CATEGORIES.find((c) => c.id === id) || {}).name || "";
 
 // ---------- وسوم الـ head ----------
-const head = `<!-- SEO:HEAD START — بيتولد من js/data/settings.js + catalog.js بـ node tools/build-seo.mjs -->
+const head = `<!-- SEO:HEAD START — بيتولد من js/data/settings.js + data/catalog.json بـ node tools/build-seo.mjs -->
 <title>${title}</title>
 <meta name="description" content="${description}">
 <meta name="theme-color" content="#A65B3E">

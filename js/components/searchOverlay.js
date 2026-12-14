@@ -1,5 +1,5 @@
 // البحث الفوري في المنتجات
-import { PRODUCTS, categoryName } from "../data/catalog.js";
+import { DATA, categoryName } from "../data/store-data.js";
 import { productCard } from "./productCard.js";
 import { openLayer, closeLayer } from "../core/ui.js";
 
@@ -39,7 +39,7 @@ export function mountSearch(root) {
       results.innerHTML = '<p class="search-hint">اكتب اسم حاجة: فستان، تيشيرت، شنطة، بيجامة…</p>';
       return;
     }
-    const hits = PRODUCTS.filter((p) => haystack(p).includes(query));
+    const hits = DATA.products.filter((p) => haystack(p).includes(query));
     results.innerHTML = hits.length
       ? hits.map((p) => productCard(p, { search: true })).join("")
       : `<p class="search-hint">مفيش نتائج لـ «${query}». جرّب كلمة تانية.</p>`;

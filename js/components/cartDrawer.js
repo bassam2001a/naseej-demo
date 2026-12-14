@@ -1,7 +1,7 @@
 // سلة الشراء الجانبية + عدّاد السلة في الهيدر
 import * as cart from "../core/store.js";
 import { money, CURRENCY } from "../core/format.js";
-import { byId } from "../data/catalog.js";
+import { byId, pricing } from "../data/store-data.js";
 import { openLayer, closeLayer, toast } from "../core/ui.js";
 import { SETTINGS } from "../data/settings.js";
 import { placeOrder, submitOrderForm } from "../core/order.js";
@@ -42,7 +42,7 @@ function rowMarkup(item, index) {
       </div>
     </div>
     <div style="text-align:left">
-      <div class="line">${money(product.price * item.qty)} ${CURRENCY}</div>
+      <div class="line">${money(pricing(product).price * item.qty)} ${CURRENCY}</div>
       <button class="cart-remove" data-remove="${index}">شيل</button>
     </div>
   </div>`;
@@ -61,7 +61,7 @@ export function mountCart(root) {
     const count = cart.count();
     countEl.textContent = count;
     countEl.hidden = count === 0;
-    totalEl.textContent = `${money(cart.total((id) => (byId[id] ? byId[id].price : 0)))} ${CURRENCY}`;
+    totalEl.textContent = `${money(cart.total((id) => (byId[id] ? pricing(byId[id]).price : 0)))} ${CURRENCY}`;
 
     if (!items.length) {
       list.innerHTML = `<p class="cart-empty">${SETTINGS.messages.cartEmpty}</p>`;

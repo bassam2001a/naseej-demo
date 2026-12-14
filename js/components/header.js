@@ -1,5 +1,5 @@
 // الهيدر: الشريط العلوي + اللوجو + القائمة + أيقونات السلة والبحث
-import { CATEGORIES } from "../data/catalog.js";
+import { DATA } from "../data/store-data.js";
 import { SETTINGS } from "../data/settings.js";
 import { withCurrency } from "../core/format.js";
 
@@ -16,7 +16,7 @@ function whatsappMarkup() {
 }
 
 export function headerMarkup() {
-  const navLinks = CATEGORIES.map((c) => `<a href="#${c.id}">${c.name}</a>`).join("\n      ");
+  const navLinks = DATA.categories.map((c) => `<a href="#${c.id}">${c.name}</a>`).join("\n      ");
 
   return `
 <div class="topbar">

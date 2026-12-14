@@ -1,0 +1,9 @@
+/* ---------- بانر العرض (بيظهر وقت العروض بس) ---------- */
+.promo-strip { background: linear-gradient(90deg, var(--clay-dark), #7E422F); color: #FBEFE6; border-bottom: 1px solid rgba(59, 42, 36, .2); }
+.promo-strip.theme-gold { background: linear-gradient(90deg, #B98A4B, #9C6F35); }
+.promo-strip.theme-deep { background: linear-gradient(90deg, var(--deep), #2A1C17); }
+.promo-inner { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 46px; flex-wrap: wrap; text-align: center; }
+.promo-tag { background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .38); border-radius: 999px; padding: 2px 11px; font-size: 11.5px; font-weight: 600; letter-spacing: .2px; }
+.promo-text { font-size: 13.5px; font-weight: 500; }
+.promo-cta { font-size: 12.5px; font-weight: 600; border-bottom: 1px solid rgba(255, 255, 255, .6); padding-bottom: 1px; transition: opacity .2s ease; }
+.promo-cta:hover { opacity: .8; }

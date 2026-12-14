@@ -4,7 +4,7 @@
 // ============================================================
 import { SETTINGS } from "../data/settings.js";
 import * as cart from "./store.js";
-import { byId } from "../data/catalog.js";
+import { byId, pricing } from "../data/store-data.js";
 import { withCurrency } from "./format.js";
 
 const ORDERS = SETTINGS.orders;
@@ -26,8 +26,8 @@ export function orderLines(items = cart.getItems()) {
         size: it.size,
         color: it.color,
         qty: it.qty,
-        price: product.price,
-        line: product.price * it.qty,
+        price: pricing(product).price,
+        line: pricing(product).price * it.qty,
       };
     })
     .filter(Boolean);

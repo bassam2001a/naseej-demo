@@ -1,5 +1,5 @@
 // الفوتر
-import { CATEGORIES } from "../data/catalog.js";
+import { DATA } from "../data/store-data.js";
 import { SETTINGS } from "../data/settings.js";
 
 // لينكات التواصل بتظهر بس لما تكون متحددة في settings.contact
@@ -19,7 +19,7 @@ function contactLinks() {
 }
 
 export function footerMarkup() {
-  const catLinks = CATEGORIES.map((c) => `<a href="#${c.id}">${c.name}</a>`).join("\n      ");
+  const catLinks = DATA.categories.map((c) => `<a href="#${c.id}">${c.name}</a>`).join("\n      ");
   const contacts = contactLinks();
 
   return `

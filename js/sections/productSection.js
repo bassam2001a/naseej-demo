@@ -1,5 +1,5 @@
 // سكشن منتجات قسم واحد — بيتكرر لكل قسم (حريمي / رجالي / أطفال / إكسسوارات)
-import { CATEGORIES, productsOfCategory } from "../data/catalog.js";
+import { DATA, productsOfCategory } from "../data/store-data.js";
 import { productCard } from "../components/productCard.js";
 
 const brush =
@@ -25,5 +25,5 @@ export function productSectionMarkup(category) {
 }
 
 export function allProductSectionsMarkup() {
-  return CATEGORIES.map((cat) => productSectionMarkup(cat)).join("");
+  return DATA.categories.map((cat) => productSectionMarkup(cat)).join("");
 }
