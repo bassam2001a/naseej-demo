@@ -27,6 +27,25 @@
   ],
   "products": [
     {
+      "id": "pmxnpng7j",
+      "img": "pmxnpng7j",
+      "colors": [
+        "بيج",
+        "أسود"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "name": "منتج تجربة — هيتمسح",
+      "cat": "women",
+      "price": 999,
+      "old": 1200,
+      "desc": "منتج تجريبي لتأكيد إن الإضافة من اللوحة بتوصل للموقع.",
+      "available": true
+    },
+    {
       "id": "w1",
       "cat": "women",
       "name": "فستان ميدي كتان",
