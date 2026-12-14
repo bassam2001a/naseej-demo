@@ -10,37 +10,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=4">
+<link rel="stylesheet" href="admin.css?v=5">
 </head>
 <body>
 
-<!-- ============ إعداد أول مرة ============ -->
+<!-- ============ مفيش إعداد ============ -->
 <section id="setup" class="login" hidden>
   <div class="login-card">
     <div class="brand">نسيج<span>NASEEJ</span></div>
-    <h1>إعداد أول مرة</h1>
-    <p class="muted">حدّد إيميلك وباسوردك — وبعد كده تدخل بيهم من أي جهاز.</p>
-
-    <label class="field">
-      <span>الإيميل</span>
-      <input id="s_email" type="email" dir="ltr" autocomplete="username" placeholder="you@example.com">
-    </label>
-    <label class="field">
-      <span>الباسورد (٨ حروف على الأقل)</span>
-      <input id="s_pass" type="password" dir="ltr" autocomplete="new-password">
-    </label>
-    <label class="field">
-      <span>الباسورد تاني</span>
-      <input id="s_pass2" type="password" dir="ltr" autocomplete="new-password">
-    </label>
-    <label class="field">
-      <span>توكن GitHub (مرة واحدة بس وقت الإعداد)</span>
-      <input id="s_token" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_...">
-    </label>
-
-    <button id="setupBtn" class="btn btn-primary btn-block">إتمام الإعداد</button>
-    <p id="setupMsg" class="msg"></p>
-    <p class="hint">التوكن بيتشفر بباسوردك ويتخزن مشفّر في الريبو، ومحدش يقدر يستخدمه من غير الباسورد.</p>
+    <h1>مفيش إعداد</h1>
+    <p class="muted">إعداد الدخول مش مكتمل على النسخة دي. كلّم المسؤول عن الموقع يظبّطه.</p>
   </div>
 </section>
 
@@ -62,15 +41,6 @@
 
     <button id="loginBtn" class="btn btn-primary btn-block">دخول</button>
     <p id="loginMsg" class="msg"></p>
-
-    <button id="fallbackBtn" class="link-btn">دخول احتياطي بالتوكن</button>
-    <div id="fallbackWrap" hidden>
-      <label class="field">
-        <span>توكن GitHub</span>
-        <input id="fallbackToken" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_...">
-      </label>
-      <button id="fallbackGo" class="btn btn-ghost btn-block">دخول بالتوكن</button>
-    </div>
 
     <p class="hint">الدخول بيفضل محفوظ على الجهاز ده.</p>
   </div>
@@ -217,6 +187,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </section>
 
-<script type="module" src="admin.js?v=4"></script>
+<script type="module" src="admin.js?v=5"></script>
 </body>
 </html>

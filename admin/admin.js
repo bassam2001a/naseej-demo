@@ -10,9 +10,9 @@ import {
   readSessionToken,
   clearToken,
   repoInfo,
-} from "./github.js?v=4";
-import { fileToWebp, blobToBase64, blobToDataUrl } from "./image.js?v=4";
-import { makeAuth, decryptToken, readAuth, AUTH_PATH } from "./auth.js?v=4";
+} from "./github.js?v=5";
+import { fileToWebp, blobToBase64, blobToDataUrl } from "./image.js?v=5";
+import { makeAuth, decryptToken, readAuth, AUTH_PATH } from "./auth.js?v=5";
 
 const CATALOG_PATH = "data/catalog.json";
 const PROMOS_PATH = "data/promotions.json";
@@ -91,37 +91,6 @@ async function boot() {
   $("loginPass").focus();
 }
 
-// إعداد أول مرة: الإيميل والباسورد اللي بسام بيختارهم بنفسه + التوكن مرة واحدة
-$("setupBtn").addEventListener("click", async () => {
-  const email = $("s_email").value.trim();
-  const pass = $("s_pass").value;
-  const pass2 = $("s_pass2").value;
-  const token = $("s_token").value.trim();
-  if (!email || !email.includes("@")) return setMsg("setupMsg", "اكتب إيميل صحيح", "err");
-  if (pass.length < 8) return setMsg("setupMsg", "الباسورد ٨ حروف على الأقل", "err");
-  if (pass !== pass2) return setMsg("setupMsg", "الباسورد مش متطابق", "err");
-  if (!token) return setMsg("setupMsg", "الصق توكن GitHub (مرة واحدة بس وقت الإعداد)", "err");
-  $("setupBtn").disabled = true;
-  setMsg("setupMsg", "بيتحقق…");
-  try {
-    setToken(token, true);
-    await verifyAccess();
-    const auth = await makeAuth(email, pass, token);
-    await writeFile(AUTH_PATH, JSON.stringify(auth, null, 2) + "\n", "إعداد دخول اللوحة");
-    currentAuth = auth;
-    $("s_token").value = "";
-    $("s_pass").value = "";
-    $("s_pass2").value = "";
-    setMsg("setupMsg", "");
-    await enterApp();
-  } catch (e) {
-    clearToken();
-    setMsg("setupMsg", "التوكن مش شغال أو مفيهوش صلاحية كتابة على الريبو", "err");
-  } finally {
-    $("setupBtn").disabled = false;
-  }
-});
-
 $("loginBtn").addEventListener("click", async () => {
   const email = $("loginEmail").value.trim();
   const pass = $("loginPass").value;
@@ -144,25 +113,6 @@ $("loginBtn").addEventListener("click", async () => {
     setMsg("loginMsg", "الإيميل أو الباسورد غلط", "err");
   } finally {
     $("loginBtn").disabled = false;
-  }
-});
-
-// دخول احتياطي بالتوكن (لو الباسورد اتنسي)
-$("fallbackBtn").addEventListener("click", () => {
-  $("fallbackWrap").hidden = !$("fallbackWrap").hidden;
-});
-
-$("fallbackGo").addEventListener("click", async () => {
-  const token = $("fallbackToken").value.trim();
-  if (!token) return setMsg("loginMsg", "الصق التوكن", "err");
-  setToken(token, true);
-  try {
-    await enterApp();
-    $("fallbackToken").value = "";
-    setMsg("loginMsg", "");
-  } catch (e) {
-    clearToken();
-    setMsg("loginMsg", "التوكن مش شغال", "err");
   }
 });
 
