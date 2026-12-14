@@ -10,8 +10,8 @@ import {
   readSessionToken,
   clearToken,
   repoInfo,
-} from "./github.js";
-import { fileToWebp, blobToBase64, blobToDataUrl } from "./image.js";
+} from "./github.js?v=2";
+import { fileToWebp, blobToBase64, blobToDataUrl } from "./image.js?v=2";
 
 const CATALOG_PATH = "data/catalog.json";
 const PROMOS_PATH = "data/promotions.json";
