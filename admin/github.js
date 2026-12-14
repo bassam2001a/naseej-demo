@@ -39,6 +39,7 @@ async function api(pathname, { method = "GET", body } = {}) {
   if (!token) throw new Error("مفيش توكن");
   const res = await fetch(`https://api.github.com${pathname}`, {
     method,
+    cache: "no-store",
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: "application/vnd.github+json",
@@ -81,7 +82,8 @@ function decodeBase64(b64) {
 // بيرجع { sha, text } أو null لو الملف مش موجود
 export async function readFile(path) {
   try {
-    const data = await api(`/repos/${OWNER}/${REPO}/contents/${path}?ref=${BRANCH}`);
+    // كاش-باستر: من غير كده القراءة بعد الكتابة ممكن ترجع نسخة قديمة وتضيّع تعديل قبلها
+    const data = await api(`/repos/${OWNER}/${REPO}/contents/${path}?ref=${BRANCH}&t=${Date.now()}`);
     return { sha: data.sha, text: decodeBase64(data.content) };
   } catch (e) {
     if (e.status === 404) return null;
