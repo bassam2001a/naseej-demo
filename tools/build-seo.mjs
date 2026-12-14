@@ -31,7 +31,7 @@ const head = `<!-- SEO:HEAD START — بيتولد من js/data/settings.js + ca
 <title>${title}</title>
 <meta name="description" content="${description}">
 <meta name="theme-color" content="#A65B3E">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="${SETTINGS.indexing ? "index, follow, max-image-preview:large" : "noindex, nofollow"}">
 <link rel="canonical" href="${base}">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
@@ -152,11 +152,19 @@ fs.writeFileSync(
 
 fs.writeFileSync(
   path.join(root, "robots.txt"),
-  `User-agent: *
+  SETTINGS.indexing
+    ? `User-agent: *
 Allow: /
 Disallow: /404.html
 
 Sitemap: ${abs("sitemap.xml")}
+`
+    : `User-agent: *
+Disallow: /
+
+# الفهرسة مقفولة مؤقتًا (settings.indexing = false).
+# لما المحتوى يبقى جاهز: خليها true وبعدين node tools/build-seo.mjs
+# Sitemap: ${abs("sitemap.xml")}
 `
 );
 
@@ -195,7 +203,7 @@ fs.writeFileSync(
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الصفحة مش موجودة — ${S.name}</title>
-<meta name="robots" content="noindex, follow">
+<meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="${abs("assets/favicon.svg")}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

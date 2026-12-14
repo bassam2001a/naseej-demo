@@ -1,5 +1,6 @@
 User-agent: *
-Allow: /
-Disallow: /404.html
+Disallow: /
 
-Sitemap: https://bassam2001a.github.io/naseej-demo/sitemap.xml
+# الفهرسة مقفولة مؤقتًا (settings.indexing = false).
+# لما المحتوى يبقى جاهز: خليها true وبعدين node tools/build-seo.mjs
+# Sitemap: https://bassam2001a.github.io/naseej-demo/sitemap.xml
