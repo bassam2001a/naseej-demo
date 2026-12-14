@@ -1,6 +1,14 @@
-// تنسيق الأرقام والأسعار
+// تنسيق الأرقام والأسعار (العملة من settings)
+import { SETTINGS } from "../data/settings.js";
+
+export const CURRENCY = SETTINGS.currency.label;
+
 export function money(n) {
-  return n.toLocaleString("en-US");
+  return Number(n || 0).toLocaleString("en-US");
+}
+
+export function withCurrency(n) {
+  return `${money(n)} ${CURRENCY}`;
 }
 
 export function priceParts(p) {

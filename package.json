@@ -1,0 +1,11 @@
+{
+  "name": "naseej-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "واجهة متجر ملابس — موقع ساكن (GitHub Pages)",
+  "scripts": {
+    "seo": "node tools/build-seo.mjs",
+    "icons": "python3 tools/make-icons.py"
+  }
+}

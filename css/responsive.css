@@ -62,3 +62,10 @@
   .footer-brand { grid-column: 1 / -1; }
   .hero-arrow { display: none; }
 }
+
+/* ---------- احترام تقليل الحركة (إتاحة) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .hero-slide, .card, .cat-card, .tile img, .sec-more, .nav-inner a::after { transition: none !important; }
+}

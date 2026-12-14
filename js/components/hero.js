@@ -12,7 +12,7 @@ function slideMarkup(slide, index) {
   const tiles = slide.tiles
     .map(
       (img) =>
-        `<div class="tile"><img src="assets/${img}.webp" alt="" loading="eager" width="1000" height="1000"></div>`
+        `<div class="tile"><img src="assets/${img}.webp" alt="" loading="${index === 0 ? "eager" : "lazy"}" width="1000" height="1000"></div>`
     )
     .join("");
 
@@ -30,7 +30,7 @@ function slideMarkup(slide, index) {
     </div>
     <div class="hero-collage">
       <span class="hero-badge">${slide.badge}</span>
-      <div class="big"><img src="assets/${slide.big}.webp" alt="${slide.title}" width="1000" height="1000"></div>
+      <div class="big"><img src="assets/${slide.big}.webp" alt="${slide.title}" width="1000" height="1000" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}></div>
       <div class="tiles">${tiles}</div>
     </div>
   </div>
@@ -94,5 +94,9 @@ export function initHero(root) {
 
   hero.addEventListener("mouseenter", stopAuto);
   hero.addEventListener("mouseleave", startAuto);
-  startAuto();
+
+  // مع تقليل الحركة: من غير تبديل تلقائي (الشريحة بتتغير بالسهم أو النقطة)
+  const reduceMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion) startAuto();
 }

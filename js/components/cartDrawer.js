@@ -1,8 +1,10 @@
 // سلة الشراء الجانبية + عدّاد السلة في الهيدر
 import * as cart from "../core/store.js";
-import { money } from "../core/format.js";
+import { money, CURRENCY } from "../core/format.js";
 import { byId } from "../data/catalog.js";
 import { openLayer, closeLayer, toast } from "../core/ui.js";
+import { SETTINGS } from "../data/settings.js";
+import { placeOrder, submitOrderForm } from "../core/order.js";
 
 const closeIcon =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -17,9 +19,9 @@ export function cartMarkup() {
   </div>
   <div class="drawer-body" id="cartItems"></div>
   <div class="drawer-foot">
-    <div class="cart-total"><span>الإجمالي</span><b id="cartTotal">0 ج.م</b></div>
-    <button class="btn btn-solid btn-block" id="checkoutBtn">إتمام الشراء</button>
-    <p class="cart-hint" id="cartHint">الدفع غير مفعّل في النسخة التجريبية.</p>
+    <div class="cart-total"><span>الإجمالي</span><b id="cartTotal">0 ${CURRENCY}</b></div>
+    <button class="btn btn-solid btn-block" id="checkoutBtn">إتمام الطلب</button>
+    <p class="cart-hint" id="cartHint">الشحن ${SETTINGS.shipping.days} · الدفع عند الاستلام</p>
   </div>
 </aside>`;
 }
@@ -29,7 +31,7 @@ function rowMarkup(item, index) {
   if (!product) return "";
   return `
   <div class="cart-row">
-    <img src="assets/${product.img}.webp" alt="${product.name}">
+    <img src="assets/${product.img}.webp" alt="${product.name}" width="1000" height="1000" loading="lazy">
     <div>
       <h4>${product.name}</h4>
       <div class="meta">${item.size} · ${item.color}</div>
@@ -40,7 +42,7 @@ function rowMarkup(item, index) {
       </div>
     </div>
     <div style="text-align:left">
-      <div class="line">${money(product.price * item.qty)} ج.م</div>
+      <div class="line">${money(product.price * item.qty)} ${CURRENCY}</div>
       <button class="cart-remove" data-remove="${index}">شيل</button>
     </div>
   </div>`;
@@ -59,10 +61,10 @@ export function mountCart(root) {
     const count = cart.count();
     countEl.textContent = count;
     countEl.hidden = count === 0;
-    totalEl.textContent = `${money(cart.total((id) => (byId[id] ? byId[id].price : 0)))} ج.م`;
+    totalEl.textContent = `${money(cart.total((id) => (byId[id] ? byId[id].price : 0)))} ${CURRENCY}`;
 
     if (!items.length) {
-      list.innerHTML = '<p class="cart-empty">السلة فاضية. اختار حاجة من التشكيلة وارجع هنا.</p>';
+      list.innerHTML = `<p class="cart-empty">${SETTINGS.messages.cartEmpty}</p>`;
       return;
     }
     list.innerHTML = items.map(rowMarkup).join("");
@@ -80,8 +82,21 @@ export function mountCart(root) {
   document.getElementById("cartOpen").addEventListener("click", () => openLayer(drawer, scrim));
   root.querySelector("#cartClose").addEventListener("click", () => closeLayer(drawer, scrim));
   scrim.addEventListener("click", () => closeLayer(drawer, scrim));
-  root.querySelector("#checkoutBtn").addEventListener("click", () => {
-    toast("الدفع غير مفعّل في النسخة التجريبية");
+
+  // إتمام الطلب: بيتصرف حسب settings.orders.mode (واتساب / إيميل / فورم)
+  root.querySelector("#checkoutBtn").addEventListener("click", async () => {
+    const placed = placeOrder();
+    if (!placed.ok) {
+      toast(placed.message || SETTINGS.messages.ordersSoon);
+      return;
+    }
+    if (placed.channel === "form") {
+      const result = await submitOrderForm(placed);
+      toast(result.ok ? SETTINGS.messages.orderReady : SETTINGS.messages.ordersSoon);
+      return;
+    }
+    window.open(placed.url, "_blank", "noopener");
+    toast(SETTINGS.messages.orderReady);
   });
 
   return { drawer, scrim, open: () => openLayer(drawer, scrim), close: () => closeLayer(drawer, scrim) };

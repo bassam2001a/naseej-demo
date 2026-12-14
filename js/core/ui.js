@@ -30,6 +30,9 @@ export function initReveal(root = document) {
   );
   if (!("IntersectionObserver" in window)) return;
 
+  // لو المستخدم مفعّل تقليل الحركة، المحتوى يظهر على طول من غير أنيميشن
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {

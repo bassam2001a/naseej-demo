@@ -1,5 +1,5 @@
 // كارت المنتج — مستخدم في سكاشن المنتجات وفي نتائج البحث
-import { money, discountOf } from "../core/format.js";
+import { money, discountOf, CURRENCY } from "../core/format.js";
 import { categoryName } from "../data/catalog.js";
 
 const icons = {
@@ -24,7 +24,7 @@ export function productCard(product, { search = false } = {}) {
        </div>
        <div class="card-body">
          <h3 class="card-title">${product.name}</h3>
-         <div class="price"><b>${money(product.price)}<small>ج.م</small></b></div>
+         <div class="price"><b>${money(product.price)}<small>${CURRENCY}</small></b></div>
        </div>`
     : `<div class="card-media">
          <img src="assets/${product.img}.webp" alt="${product.name}" loading="lazy" width="1000" height="1000">
@@ -37,7 +37,7 @@ export function productCard(product, { search = false } = {}) {
        <div class="card-body">
          <span class="card-cat">${categoryName(product.cat)}</span>
          <h3 class="card-title">${product.name}</h3>
-         <div class="price"><b>${money(product.price)}<small>ج.م</small></b><s>${money(product.old)} ج.م</s></div>
+         <div class="price"><b>${money(product.price)}<small>${CURRENCY}</small></b><s>${money(product.old)} ${CURRENCY}</s></div>
          <div class="swatches">${swatches(product)}</div>
        </div>`;
 

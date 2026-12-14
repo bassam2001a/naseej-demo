@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://bassam2001a.github.io/naseej-demo/sitemap.xml

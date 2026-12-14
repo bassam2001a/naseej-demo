@@ -1,6 +1,6 @@
 // النظرة السريعة على المنتج (مقاس + لون + إضافة للسلة)
 import { byId, categoryName } from "../data/catalog.js";
-import { money } from "../core/format.js";
+import { money, CURRENCY } from "../core/format.js";
 import { openLayer, closeLayer } from "../core/ui.js";
 import * as cart from "../core/store.js";
 
@@ -53,7 +53,7 @@ export function mountQuickView(root, { onAdded } = {}) {
     el.img.alt = product.name;
     el.cat.textContent = categoryName(product.cat);
     el.name.textContent = product.name;
-    el.price.innerHTML = `<b>${money(product.price)}<small>ج.م</small></b><s>${money(product.old)} ج.م</s>`;
+    el.price.innerHTML = `<b>${money(product.price)}<small>${CURRENCY}</small></b><s>${money(product.old)} ${CURRENCY}</s>`;
     el.desc.textContent = product.desc;
     el.sizes.innerHTML = product.sizes
       .map((s, i) => `<button class="chip${i === 0 ? " is-on" : ""}" data-size="${s}">${s}</button>`)
