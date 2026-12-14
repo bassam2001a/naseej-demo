@@ -8,6 +8,7 @@
   --font: "Readex Pro", "Segoe UI", Tahoma, sans-serif;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; font-family: var(--font); background: var(--sand); color: var(--ink); font-size: 15px; line-height: 1.6; }
 h1, h2, h3 { margin: 0 0 10px; color: var(--deep); line-height: 1.3; }
 h1 { font-size: 22px; } h2 { font-size: 18px; } h3 { font-size: 15px; margin-top: 18px; }
