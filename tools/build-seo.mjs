@@ -19,7 +19,7 @@ const S = SETTINGS.store;
 const CUR = SETTINGS.currency;
 
 const description =
-  `${S.name}: ${S.tagline}. حريمي ورجالي وأطفال وإكسسوارات بخامات مصرية، ` +
+  `${S.name}: ${S.tagline}. حريمي ورجالي وأطفال وإكسسوارات، ` +
   `شحن ${SETTINGS.shipping.days} ${SETTINGS.shipping.coverage}، والدفع عند الاستلام.`;
 const title = `${S.name} — ${S.tagline}`;
 const heroImage = `assets/${SLIDES[0].big}.webp`;
