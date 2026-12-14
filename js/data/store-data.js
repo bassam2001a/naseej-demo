@@ -12,7 +12,8 @@ const CATALOG_URL = "data/catalog.json";
 const PROMOTIONS_URL = "data/promotions.json";
 
 async function getJson(url) {
-  const res = await fetch(url, { cache: "no-cache" });
+  // بصمة وقت: تضمن إن أي تعديل من اللوحة يبان على طول مش نسخة قديمة من الكاش
+  const res = await fetch(`${url}?t=${Date.now()}`, { cache: "no-store" });
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
   return res.json();
 }
