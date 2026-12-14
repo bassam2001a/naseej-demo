@@ -1,3 +1,22 @@
 {
-  "promotions": []
+  "promotions": [
+    {
+      "id": "omxnporbh",
+      "name": "عرض تجربة",
+      "label": "عرض",
+      "scope": "category",
+      "target": "women",
+      "kind": "percent",
+      "value": 20,
+      "startsAt": "2026-12-14",
+      "endsAt": "2026-12-17",
+      "active": true,
+      "banner": {
+        "text": "خصم 20% على قسم حريمي — عرض تجربة",
+        "cta": "اتفرج",
+        "href": "#women",
+        "theme": "gold"
+      }
+    }
+  ]
 }
